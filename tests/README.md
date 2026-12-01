@@ -1,7 +1,7 @@
 # Tests
 
-The suite has twenty-seven Catch2 executables, one Python real-process suite,
-and one CMake smoke test registered with CTest (29 test targets):
+The suite has twenty-seven Catch2 executables, two Python process suites,
+and one CMake smoke test registered with CTest (30 test targets):
 
 | CTest test | Label | Coverage |
 |---|---|---|
@@ -24,6 +24,7 @@ and one CMake smoke test registered with CTest (29 test targets):
 | `try4_cli_tests` | `cli` | Scripted CLI sessions, moves, errors, perft, results |
 | `try4_uci_tests` | `uci` | Handshake, options, scripted position/search/stop sessions |
 | `try4_book_tests` | `book` | Polyglot reference hashes, special moves, text books, UCI selection/fallback |
+| `try4_create_book` | `book` | PGN tokenization, repeated-prefix selection, ECO naming, output file, error handling |
 | `try4_syzygy` | `syzygy` | Optional Syzygy probing, DTZ/fifty-move, load fallback, piece limits, UCI option; skips without a local tablebase path |
 | `try4_release_smoke` | `release` | Executable versions agree with CMake and UCI identity |
 | `try4_config_tests` | `config` | Strict schema, defaults, parameter effects and TT policy changes |
@@ -31,8 +32,9 @@ and one CMake smoke test registered with CTest (29 test targets):
 | `try4_engine_process` | `uci;config;forcing` | Natural completion, infinite/stop, real startup/discovery/config/override behavior |
 
 The suite currently has 27 Catch2 executables. The separate CMake smoke
-test launches both apps; the Python suite has ten process-level cases, including
-quit-during-search, book-miss/tight-clock, and stop/restart/option stress.
+test launches both apps; the Python suites cover engine process behavior and
+opening-book generation, including quit-during-search, book-miss/tight-clock,
+and stop/restart/option stress.
 `scripts/uci_stability.py` is the separate long-running 1,000-game protocol
 harness; it is not part of CTest. `scripts/syzygy_crosscheck.py` is the separate
 optional oracle for the Syzygy root prober when python-chess and a local
