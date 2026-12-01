@@ -110,7 +110,12 @@ target_compile_definitions(try4_uci PRIVATE
 )
 try4_enable_warnings(try4_uci)
 
+add_executable(create-book book/create-book.cpp)
+target_link_libraries(create-book PRIVATE try4_core)
+try4_enable_warnings(create-book)
+
 if(MINGW AND TRY4_PORTABLE_WINDOWS)
+    target_link_options(create-book PRIVATE -static -static-libgcc -static-libstdc++)
     target_link_options(try4 PRIVATE -static -static-libgcc -static-libstdc++)
     target_link_options(try4_uci PRIVATE -static -static-libgcc -static-libstdc++)
 endif()
@@ -203,6 +208,10 @@ if(TRY4_BUILD_TESTS)
     try4_add_test(try4_config_tests tests/configuration_tests.cpp config)
     try4_add_test(try4_forcing_tests tests/forcing_tests.cpp forcing)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME try4_create_book COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/create_book_tests.py"
+        --tool "$<TARGET_FILE:create-book>" --source "${CMAKE_CURRENT_SOURCE_DIR}")
+    set_tests_properties(try4_create_book PROPERTIES LABELS book TIMEOUT 60)
     add_test(NAME try4_engine_process COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/engine_process_tests.py"
         --engine "$<TARGET_FILE:try4_uci>" --source "${CMAKE_CURRENT_SOURCE_DIR}")
